@@ -1,0 +1,47 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - ask_name
+  - ask_age
+
+actions:
+
+responses:
+  utter_greet:
+    - text: "Hey! How can I help you today?"
+  utter_mood_great:
+    - text: "That's awesome to hear!"
+  utter_ask_name:
+    - text: "I'm RasaBot, your friendly assistant!"
+  utter_default:
+    - text: "Sorry, I didn't understand that."
+  utter_goodbye:
+    - text: "Goodbye! Have a great day!"
+  utter_iamabot:
+    - text: "Yes, I am a bot. How can I assist you?"
+  utter_did_that_help:
+    - text: "Did that help you?"
+  utter_cheer_up:
+    - text: "Cheer up! I'm here to help you feel better." 
+  utter_happy:
+    - text: "I'm glad to hear that you're happy!"
+  utter_sad:
+    - text: "I'm sorry to hear that you're feeling sad. How can I help?"  
+
+  utter_ask_age:
+    - text: "I am ageless, but I was created to assist you!"
+
+  utter_ask_name:
+    - text: "I am RasaBot, your virtual assistant."
+
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

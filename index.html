@@ -1,0 +1,48 @@
+<!-- Resume Assistant Chatbot Integration -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resume Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/rasa-webchat/lib/index.js"></script>
+  <style>
+    #rasa-chat-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Portfolio</h1>
+  <p>I'm a software engineer passionate about building useful tools. Here's what I offer:</p>
+
+  <!-- Resume Download Button -->
+  <a href="/static/resume.pdf" download>
+    <button>Download My Resume (PDF)</button>
+  </a>
+
+  <!-- Calendly Scheduling Link -->
+  <p>
+    Want to schedule an interview?
+    <a href="https://calendly.com/your-schedule" target="_blank">Book a time on Calendly</a>
+  </p>
+
+  <!-- Rasa WebChat Container -->
+  <div id="rasa-chat-container"></div>
+  <script>
+    WebChat.default({
+      initPayload: "/greet",
+      customData: { language: "en" },
+      socketUrl: "http://localhost:5005",
+      title: "Resume Assistant",
+      subtitle: "Ask me anything about my skills or schedule",
+      params: {
+        storage: "session"
+      }
+    }, null);
+  </script>
+</body>
+</html>
